@@ -1,0 +1,11 @@
+# /etc/sudoers.d/10-techcorp-roles (verifier avec visudo -c)
+Cmnd_Alias WEB_CMDS = /usr/bin/systemctl reload apache2, \
+    /usr/sbin/a2ensite, /usr/sbin/apache2ctl configtest
+Cmnd_Alias DNS_CMDS = /usr/sbin/rndc reload, \
+    /usr/bin/named-checkzone, /usr/bin/named-checkconf
+Cmnd_Alias AUDIT_CMDS = /usr/bin/journalctl, \
+    /usr/sbin/nft list ruleset, /usr/sbin/repquota -avug
+%gg_webmasters   ALL=(root) WEB_CMDS
+%gg_admins_dns   ALL=(root) DNS_CMDS
+%gg_audit        ALL=(root) AUDIT_CMDS
+%gg_informatique ALL=(ALL:ALL) ALL

@@ -1,0 +1,13 @@
+# /etc/systemd/system/techcorp-veille.service
+[Unit]
+Description=Veille TechCorp (controleur de domaine)
+After=network-online.target sssd.service zerotier-one.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/techcorp-veille.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

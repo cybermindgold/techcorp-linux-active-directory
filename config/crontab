@@ -1,0 +1,4 @@
+# crontab de root
+*/5 * * * * /usr/local/sbin/etat_services.sh
+0 2 * * *   /usr/local/sbin/sauvegarde.sh
+30 6 * * 1  /usr/local/sbin/init_dossiers_ad.sh gg_commercial
